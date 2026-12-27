@@ -17,16 +17,13 @@ export default function PaymentInfoSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <span className="text-xs font-bold uppercase tracking-widest text-gold-600">
-              Registration Fee Payment
-            </span>
             <h2 className="font-serif text-3xl font-bold text-navy-900">
-              Scan &amp; Pay via UPI QR Code
+              Fee Payment (UPI / Bank Transfer)
             </h2>
+            <div className="w-14 h-1 bg-gold-500" />
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Authors can pay the applicable category fee at any stage after registration.
-              Once paid, upload your Transaction / UTR ID and receipt screenshot inside your{' '}
-              <strong>Author Dashboard</strong> for committee verification.
+              Scan the QR code or use the bank details below, then upload your
+              Transaction / UTR ID and receipt in your Author Dashboard.
             </p>
 
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-3 text-sm">

@@ -78,15 +78,12 @@ export default function AuthPortalSection() {
     <section id="submit" className="py-16 md:py-20 bg-slate-50 border-b border-slate-200">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
-          <span className="text-xs font-bold uppercase tracking-widest text-gold-600">
-            Author &amp; Reviewer Portal
-          </span>
-          <h2 className="font-serif text-3xl font-bold text-navy-900 mt-2">
-            Register or Sign In to Submit
+          <h2 className="font-serif text-3xl font-bold text-navy-900">
+            Author Portal
           </h2>
-          <p className="text-slate-600 mt-2 text-sm sm:text-base">
-            Create an author account to upload your abstract, track review status, and
-            submit your final paper.
+          <div className="w-14 h-1 bg-gold-500 mx-auto mt-3 mb-3" />
+          <p className="text-slate-600 text-sm sm:text-base">
+            Register or sign in to submit your paper and track review status.
           </p>
         </div>
 

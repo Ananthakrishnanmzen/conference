@@ -1,7 +1,4 @@
 import * as THREE from 'three';
-import { Font } from 'three/examples/jsm/loaders/FontLoader.js';
-import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
-import helvetikerBold from 'three/examples/jsm/fonts/helvetiker_bold.typeface.json';
 
 function createSunburstFlareTexture() {
   const canvas = document.createElement('canvas');
@@ -18,7 +15,6 @@ function createSunburstFlareTexture() {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 256, 256);
 
-  // Subtle horizontal anamorphic streak
   const streak = ctx.createLinearGradient(0, 128, 256, 128);
   streak.addColorStop(0, 'rgba(0,229,255,0)');
   streak.addColorStop(0.5, 'rgba(255,255,255,0.7)');
@@ -31,9 +27,96 @@ function createSunburstFlareTexture() {
   return tex;
 }
 
+/**
+ * Procedurally constructs geometric sans-serif 2D Shapes for I, C, A, E, T
+ * so ExtrudeGeometry requires zero external font JSON files.
+ */
+function buildLetterShape(ch) {
+  const s = new THREE.Shape();
+  switch (ch) {
+    case 'I': {
+      s.moveTo(-0.045, -0.14);
+      s.lineTo(0.045, -0.14);
+      s.lineTo(0.045, 0.14);
+      s.lineTo(-0.045, 0.14);
+      s.closePath();
+      break;
+    }
+    case 'C': {
+      s.moveTo(0.11, 0.085);
+      s.lineTo(0.055, 0.14);
+      s.lineTo(-0.055, 0.14);
+      s.lineTo(-0.11, 0.085);
+      s.lineTo(-0.11, -0.085);
+      s.lineTo(-0.055, -0.14);
+      s.lineTo(0.055, -0.14);
+      s.lineTo(0.11, -0.085);
+      s.lineTo(0.05, -0.045);
+      s.lineTo(0.025, -0.075);
+      s.lineTo(-0.035, -0.075);
+      s.lineTo(-0.048, -0.055);
+      s.lineTo(-0.048, 0.055);
+      s.lineTo(-0.035, 0.075);
+      s.lineTo(0.025, 0.075);
+      s.lineTo(0.05, 0.045);
+      s.closePath();
+      break;
+    }
+    case 'A': {
+      s.moveTo(-0.125, -0.14);
+      s.lineTo(-0.035, 0.14);
+      s.lineTo(0.035, 0.14);
+      s.lineTo(0.125, -0.14);
+      s.lineTo(0.058, -0.14);
+      s.lineTo(0.04, -0.075);
+      s.lineTo(-0.04, -0.075);
+      s.lineTo(-0.058, -0.14);
+      s.closePath();
+
+      const hole = new THREE.Path();
+      hole.moveTo(-0.025, -0.02);
+      hole.lineTo(0.025, -0.02);
+      hole.lineTo(0.0, 0.075);
+      hole.closePath();
+      s.holes.push(hole);
+      break;
+    }
+    case 'E': {
+      s.moveTo(-0.105, -0.14);
+      s.lineTo(0.105, -0.14);
+      s.lineTo(0.105, -0.08);
+      s.lineTo(-0.04, -0.08);
+      s.lineTo(-0.04, -0.028);
+      s.lineTo(0.085, -0.028);
+      s.lineTo(0.085, 0.028);
+      s.lineTo(-0.04, 0.028);
+      s.lineTo(-0.04, 0.08);
+      s.lineTo(0.105, 0.08);
+      s.lineTo(0.105, 0.14);
+      s.lineTo(-0.105, 0.14);
+      s.closePath();
+      break;
+    }
+    case 'T': {
+      s.moveTo(-0.035, -0.14);
+      s.lineTo(0.035, -0.14);
+      s.lineTo(0.035, 0.08);
+      s.lineTo(0.115, 0.08);
+      s.lineTo(0.115, 0.14);
+      s.lineTo(-0.115, 0.14);
+      s.lineTo(-0.115, 0.08);
+      s.lineTo(-0.035, 0.08);
+      s.closePath();
+      break;
+    }
+    default:
+      break;
+  }
+  return s;
+}
+
 export function create3DText() {
   const group = new THREE.Group();
-  const font = new Font(helvetikerBold);
 
   const faceMat = new THREE.MeshStandardMaterial({
     color: '#0A1E3D',
@@ -57,19 +140,16 @@ export function create3DText() {
   const letterGeos = [];
   const letters = [];
 
-  // Target flat X positions centered at 0
-  const spacing = 0.28;
+  const spacing = 0.26;
   const startX = -((chars.length - 1) * spacing) / 2;
 
   chars.forEach((ch, idx) => {
-    const geo = new TextGeometry(ch, {
-      font,
-      size: 0.27,
-      depth: 0.08,
-      curveSegments: 10,
+    const shape = buildLetterShape(ch);
+    const geo = new THREE.ExtrudeGeometry(shape, {
+      depth: 0.075,
       bevelEnabled: true,
-      bevelThickness: 0.035,
-      bevelSize: 0.02,
+      bevelThickness: 0.032,
+      bevelSize: 0.018,
       bevelSegments: 4,
     });
     geo.center();
@@ -86,7 +166,6 @@ export function create3DText() {
     });
   });
 
-  // Sunburst Lens Flare Sprite
   const flareTex = createSunburstFlareTexture();
   const flareMat = new THREE.SpriteMaterial({
     map: flareTex,
@@ -105,14 +184,12 @@ export function create3DText() {
     letters,
     flareSprite,
     flareMat,
-    // t in [0..1]: sweeps from right orbital limb around front to flat centered alignment
     setOrbitalProgress(t) {
       const clamped = Math.max(0, Math.min(1, t));
       const orbitRadius = 1.65 - clamped * 0.48;
 
       letters.forEach(({ mesh, index, targetX }) => {
         mesh.visible = clamped > 0.01;
-        // Start angle from behind right limb (+1.95 rad) sweeping past front to 0
         const startAngle = 1.95 + index * 0.14;
         const angle = THREE.MathUtils.lerp(startAngle, 0, clamped);
 
