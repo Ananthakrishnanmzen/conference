@@ -118,11 +118,11 @@ export function buildMasterTimeline({
     0.5
   );
 
-  // Sunburst Flare peak at 1.2s
-  tl.to(text3D.flareMat, { opacity: 0.95, duration: 0.55, ease: 'power2.out' }, 0.85);
-  tl.to(bloomPass, { strength: 0.95, duration: 0.55, ease: 'power2.out' }, 0.85);
-  tl.to(text3D.flareMat, { opacity: 0.25, duration: 0.7, ease: 'power2.inOut' }, 1.45);
-  tl.to(bloomPass, { strength: 0.55, duration: 0.7, ease: 'power2.inOut' }, 1.45);
+  // Sunburst Flare peak at 1.2s (controlled bloom)
+  tl.to(text3D.flareMat, { opacity: 0.78, duration: 0.55, ease: 'power2.out' }, 0.85);
+  tl.to(bloomPass, { strength: 0.72, duration: 0.55, ease: 'power2.out' }, 0.85);
+  tl.to(text3D.flareMat, { opacity: 0.2, duration: 0.7, ease: 'power2.inOut' }, 1.45);
+  tl.to(bloomPass, { strength: 0.42, duration: 0.7, ease: 'power2.inOut' }, 1.45);
 
   // ==================== PHASE 2: 3D ICACET Sweeping Swoop (2.0s - 4.4s) ====================
   const textState = { progress: 0 };
@@ -208,10 +208,13 @@ export function buildMasterTimeline({
     );
     tl.to(icacetVec, { opacity: 1, duration: 0.3 }, 4.45);
 
-    // Micro impact shake
-    tl.to(svgEl, { x: 2, y: -2, duration: 0.05 }, 4.48);
-    tl.to(svgEl, { x: -2, y: 1, duration: 0.05 }, 4.53);
-    tl.to(svgEl, { x: 0, y: 0, duration: 0.08 }, 4.58);
+    // Smooth cinematic settle (replaces harsh shake)
+    tl.fromTo(
+      svgEl,
+      { scale: 1.02 },
+      { scale: 1, duration: 0.35, ease: 'power2.out' },
+      4.48
+    );
 
     // 4.8s: 11TH Hexagon Badge + Gold Chevrons
     tl.to(
