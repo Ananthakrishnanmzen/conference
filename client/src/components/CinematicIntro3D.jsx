@@ -32,7 +32,7 @@ export default function CinematicIntro3D({
     setFadingOut(true);
     setTimeout(() => {
       onAnimationComplete?.();
-    }, 650);
+    }, 600);
   }, [standalone, onAnimationComplete]);
 
   useEffect(() => {
@@ -66,9 +66,9 @@ export default function CinematicIntro3D({
     composer.addPass(new RenderPass(scene, camera));
     const bloomPass = new UnrealBloomPass(
       new THREE.Vector2(width, height),
-      0.38,
-      0.5,
-      0.42
+      0.3,
+      0.45,
+      0.86
     );
     composer.addPass(bloomPass);
     composer.addPass(new OutputPass());
@@ -236,7 +236,7 @@ export default function CinematicIntro3D({
 
   return (
     <div
-      className={`fixed inset-0 z-50 bg-[#020712] overflow-hidden select-none transition-opacity duration-700 ${
+      className={`fixed inset-0 z-50 bg-[#020712] overflow-hidden select-none transition-opacity duration-[600ms] ease-out ${
         fadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >

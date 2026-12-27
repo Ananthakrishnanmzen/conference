@@ -46,7 +46,7 @@ export function buildMasterTimeline({
   text3D.flareMat.opacity = 0;
   orbitalSwoosh.setProgress(0);
   digitalGlobe.uniforms.uRevealSweep.value = 1.1;
-  bloomPass.strength = 0.45;
+  bloomPass.strength = 0.3;
 
   camera.position.set(-2.2, 1.35, 2.1);
   camera.fov = 42;
@@ -54,6 +54,7 @@ export function buildMasterTimeline({
   camera.lookAt(0, 0.25, 0);
 
   if (svgEl) {
+    gsap.set(svgEl, { autoAlpha: 0 });
     gsap.set(whiteBand, { scaleX: 0, opacity: 0 });
     gsap.set(icacetVec, { opacity: 0 });
     gsap.set(badge11th, { scale: 0.7, opacity: 0 });
@@ -118,11 +119,11 @@ export function buildMasterTimeline({
     0.5
   );
 
-  // Sunburst Flare peak at 1.2s (controlled bloom)
-  tl.to(text3D.flareMat, { opacity: 0.78, duration: 0.55, ease: 'power2.out' }, 0.85);
-  tl.to(bloomPass, { strength: 0.72, duration: 0.55, ease: 'power2.out' }, 0.85);
-  tl.to(text3D.flareMat, { opacity: 0.2, duration: 0.7, ease: 'power2.inOut' }, 1.45);
-  tl.to(bloomPass, { strength: 0.42, duration: 0.7, ease: 'power2.inOut' }, 1.45);
+  // Sunburst Flare peak at 1.2s (controlled bloom: max 0.45)
+  tl.to(text3D.flareMat, { opacity: 0.65, duration: 0.55, ease: 'power2.out' }, 0.85);
+  tl.to(bloomPass, { strength: 0.45, duration: 0.55, ease: 'power2.out' }, 0.85);
+  tl.to(text3D.flareMat, { opacity: 0.16, duration: 0.7, ease: 'power2.inOut' }, 1.45);
+  tl.to(bloomPass, { strength: 0.32, duration: 0.7, ease: 'power2.inOut' }, 1.45);
 
   // ==================== PHASE 2: 3D ICACET Sweeping Swoop (2.0s - 4.4s) ====================
   const textState = { progress: 0 };
@@ -189,31 +190,33 @@ export function buildMasterTimeline({
   );
 
   if (svgEl) {
+    tl.set(svgEl, { autoAlpha: 1 }, 4.3);
     tl.to(
       whiteBand,
-      { scaleX: 1, opacity: 1, duration: 0.55, ease: 'expo.out' },
-      4.4
+      { scaleX: 1, opacity: 1, duration: 0.6, ease: 'power3.out' },
+      4.32
     );
 
-    // Seamless 3D-to-2D handoff
+    // Softened 3D-to-2D cross-fade handoff
     const fade3d = { op: 1 };
     tl.to(
       fade3d,
       {
         op: 0,
-        duration: 0.3,
+        duration: 0.45,
+        ease: 'power2.inOut',
         onUpdate: () => text3D.setOpacity(fade3d.op),
       },
-      4.45
+      4.38
     );
-    tl.to(icacetVec, { opacity: 1, duration: 0.3 }, 4.45);
+    tl.to(icacetVec, { opacity: 1, duration: 0.45, ease: 'power2.inOut' }, 4.38);
 
-    // Smooth cinematic settle (replaces harsh shake)
+    // Smooth cinematic settle
     tl.fromTo(
       svgEl,
       { scale: 1.02 },
-      { scale: 1, duration: 0.35, ease: 'power2.out' },
-      4.48
+      { scale: 1, duration: 0.4, ease: 'power2.out' },
+      4.45
     );
 
     // 4.8s: 11TH Hexagon Badge + Gold Chevrons
@@ -295,11 +298,11 @@ export function buildMasterTimeline({
     tl.to(glintSweep, { opacity: 0, duration: 0.15 }, 7.85);
   }
 
-  // Final Bloom Swell
-  tl.to(bloomPass, { strength: 0.75, duration: 0.35, ease: 'power2.out' }, 7.2);
-  tl.to(text3D.flareMat, { opacity: 0.65, duration: 0.35, ease: 'power2.out' }, 7.2);
-  tl.to(bloomPass, { strength: 0.45, duration: 0.65, ease: 'power2.inOut' }, 7.6);
-  tl.to(text3D.flareMat, { opacity: 0.18, duration: 0.65, ease: 'power2.inOut' }, 7.6);
+  // Final Bloom Swell (capped <= 0.44)
+  tl.to(bloomPass, { strength: 0.44, duration: 0.35, ease: 'power2.out' }, 7.2);
+  tl.to(text3D.flareMat, { opacity: 0.48, duration: 0.35, ease: 'power2.out' }, 7.2);
+  tl.to(bloomPass, { strength: 0.32, duration: 0.65, ease: 'power2.inOut' }, 7.6);
+  tl.to(text3D.flareMat, { opacity: 0.14, duration: 0.65, ease: 'power2.inOut' }, 7.6);
 
   // Hold cleanly until 8.5s
   tl.to({}, { duration: 0.25 }, 8.25);

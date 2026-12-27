@@ -129,9 +129,9 @@ export function create3DText() {
   const bevelMat = new THREE.MeshStandardMaterial({
     color: '#00E5FF',
     emissive: new THREE.Color('#00E5FF'),
-    emissiveIntensity: 1.4,
-    metalness: 0.9,
-    roughness: 0.15,
+    emissiveIntensity: 0.5,
+    metalness: 0.85,
+    roughness: 0.2,
     transparent: true,
     opacity: 1,
   });
@@ -140,22 +140,23 @@ export function create3DText() {
   const letterGeos = [];
   const letters = [];
 
-  const spacing = 0.26;
+  const spacing = 0.205;
   const startX = -((chars.length - 1) * spacing) / 2;
 
   chars.forEach((ch, idx) => {
     const shape = buildLetterShape(ch);
     const geo = new THREE.ExtrudeGeometry(shape, {
-      depth: 0.075,
+      depth: 0.065,
       bevelEnabled: true,
-      bevelThickness: 0.032,
-      bevelSize: 0.018,
+      bevelThickness: 0.026,
+      bevelSize: 0.015,
       bevelSegments: 4,
     });
     geo.center();
     letterGeos.push(geo);
 
     const mesh = new THREE.Mesh(geo, [faceMat, bevelMat]);
+    mesh.scale.setScalar(0.79);
     mesh.visible = false;
     group.add(mesh);
 
@@ -186,11 +187,11 @@ export function create3DText() {
     flareMat,
     setOrbitalProgress(t) {
       const clamped = Math.max(0, Math.min(1, t));
-      const orbitRadius = 1.65 - clamped * 0.48;
+      const orbitRadius = 1.6 - clamped * 0.48;
 
       letters.forEach(({ mesh, index, targetX }) => {
         mesh.visible = clamped > 0.01;
-        const startAngle = 1.95 + index * 0.14;
+        const startAngle = 1.18 + index * 0.09;
         const angle = THREE.MathUtils.lerp(startAngle, 0, clamped);
 
         const ox = Math.sin(angle) * orbitRadius;
@@ -198,8 +199,9 @@ export function create3DText() {
 
         mesh.position.x = THREE.MathUtils.lerp(ox, targetX, Math.pow(clamped, 1.8));
         mesh.position.z = THREE.MathUtils.lerp(oz, 1.12, Math.pow(clamped, 1.5));
-        mesh.position.y = THREE.MathUtils.lerp(0.18 * Math.sin(angle), 0, clamped);
-        mesh.rotation.y = THREE.MathUtils.lerp(angle * 0.75, 0, Math.pow(clamped, 1.6));
+        mesh.position.y = THREE.MathUtils.lerp(0.14 * Math.sin(angle), -0.02, clamped);
+        // Keep navy front faces angled toward the camera during the right-side swoop
+        mesh.rotation.y = THREE.MathUtils.lerp(angle * 0.35, 0, Math.pow(clamped, 1.5));
       });
     },
     setOpacity(val) {

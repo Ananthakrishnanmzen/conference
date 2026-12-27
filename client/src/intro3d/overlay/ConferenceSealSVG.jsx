@@ -5,6 +5,7 @@ const ConferenceSealSVG = React.forwardRef(function ConferenceSealSVG({ classNam
     <svg
       ref={ref}
       viewBox="0 0 1000 1000"
+      style={{ opacity: 0, visibility: 'hidden' }}
       className={`pointer-events-none select-none ${className}`}
       xmlns="http://www.w3.org/2000/svg"
       aria-label="11th ICACET 2027 Official Conference Seal"
@@ -26,9 +27,9 @@ const ConferenceSealSVG = React.forwardRef(function ConferenceSealSVG({ classNam
           <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
         </linearGradient>
 
-        {/* Circular Arc Paths for Curved Typography */}
-        <path id="topArcPath" d="M 185,500 A 315,315 0 1,1 815,500" />
-        <path id="bottomArcPath" d="M 162,500 A 338,338 0 0,0 838,500" />
+        {/* Circular Arc Paths centered inside the white ring (r=316) */}
+        <path id="topArcPath" d="M 184,500 A 316,316 0 1,1 816,500" />
+        <path id="bottomArcPath" d="M 184,500 A 316,316 0 0,0 816,500" />
 
         {/* Clip path for inner globe cutout */}
         <clipPath id="globeInnerClip">
@@ -184,10 +185,11 @@ const ConferenceSealSVG = React.forwardRef(function ConferenceSealSVG({ classNam
         <g clipPath="url(#topTextClip)">
           <text
             fill="#0A1E3D"
-            fontSize="26"
-            fontWeight="800"
+            fontSize="30"
+            fontWeight="900"
             fontFamily="Inter, Montserrat, Arial, sans-serif"
-            letterSpacing="3.2"
+            letterSpacing="1.6"
+            dominantBaseline="central"
           >
             <textPath href="#topArcPath" startOffset="50%" textAnchor="middle">
               ADVANCED COMPUTING &amp; EMERGING TECHNOLOGIES
@@ -198,10 +200,11 @@ const ConferenceSealSVG = React.forwardRef(function ConferenceSealSVG({ classNam
         <g clipPath="url(#bottomTextClip)">
           <text
             fill="#0A1E3D"
-            fontSize="28"
-            fontWeight="800"
+            fontSize="32"
+            fontWeight="900"
             fontFamily="Inter, Montserrat, Arial, sans-serif"
-            letterSpacing="4.5"
+            letterSpacing="3.6"
+            dominantBaseline="central"
           >
             <textPath href="#bottomArcPath" startOffset="50%" textAnchor="middle">
               INTERNATIONAL CONFERENCE
@@ -210,44 +213,54 @@ const ConferenceSealSVG = React.forwardRef(function ConferenceSealSVG({ classNam
         </g>
       </g>
 
-      {/* Left & Right Diamond-Microchip Dividers (9 & 3 o'clock) */}
-      <g id="seal-divider-left" style={{ transformOrigin: '184px 500px' }}>
-        <line x1="184" y1="472" x2="184" y2="528" stroke="#22D3EE" strokeWidth="2.5" />
-        <polygon
-          points="184,486 198,500 184,514 170,500"
-          fill="#0A1E3D"
-          stroke="#22D3EE"
-          strokeWidth="3"
-        />
-        <circle cx="184" cy="500" r="4" fill="#00E5FF" />
+      {/* Left & Right Diamond-Microchip Dividers (16° below 9 & 3 o'clock midline, tangent-aligned) */}
+      <g transform="translate(196, 587) rotate(-16)">
+        <g id="seal-divider-left" style={{ transformOrigin: '0px 0px', opacity: 0 }}>
+          <line x1="0" y1="-32" x2="0" y2="32" stroke="#22D3EE" strokeWidth="2.6" />
+          <line x1="-20" y1="0" x2="20" y2="0" stroke="#22D3EE" strokeWidth="2" />
+          <polygon
+            points="0,-15 15,0 0,15 -15,0"
+            fill="#0A1E3D"
+            stroke="#22D3EE"
+            strokeWidth="3"
+          />
+          <circle cx="0" cy="0" r="4.5" fill="#00E5FF" />
+          <circle cx="0" cy="-32" r="2.8" fill="#22D3EE" />
+          <circle cx="0" cy="32" r="2.8" fill="#22D3EE" />
+        </g>
       </g>
 
-      <g id="seal-divider-right" style={{ transformOrigin: '816px 500px' }}>
-        <line x1="816" y1="472" x2="816" y2="528" stroke="#22D3EE" strokeWidth="2.5" />
-        <polygon
-          points="816,486 830,500 816,514 802,500"
-          fill="#0A1E3D"
-          stroke="#22D3EE"
-          strokeWidth="3"
-        />
-        <circle cx="816" cy="500" r="4" fill="#00E5FF" />
+      <g transform="translate(804, 587) rotate(16)">
+        <g id="seal-divider-right" style={{ transformOrigin: '0px 0px', opacity: 0 }}>
+          <line x1="0" y1="-32" x2="0" y2="32" stroke="#22D3EE" strokeWidth="2.6" />
+          <line x1="-20" y1="0" x2="20" y2="0" stroke="#22D3EE" strokeWidth="2" />
+          <polygon
+            points="0,-15 15,0 0,15 -15,0"
+            fill="#0A1E3D"
+            stroke="#22D3EE"
+            strokeWidth="3"
+          />
+          <circle cx="0" cy="0" r="4.5" fill="#00E5FF" />
+          <circle cx="0" cy="-32" r="2.8" fill="#22D3EE" />
+          <circle cx="0" cy="32" r="2.8" fill="#22D3EE" />
+        </g>
       </g>
 
       {/* ==================== CENTER GLOBE CUTOUT BAND & BADGES ==================== */}
       <g clipPath="url(#globeInnerClip)">
-        {/* Crisp White Horizontal Cutout Band */}
-        <g id="seal-white-band" style={{ transformOrigin: '500px 500px' }}>
+        {/* Crisp White Horizontal Cutout Band with Notched Cutout for 11TH & 2027 */}
+        <g id="seal-white-band" style={{ transformOrigin: '500px 500px', opacity: 0 }}>
           <path
-            d="M 230,446 L 418,446 L 434,424 L 566,424 L 582,446 L 770,446 L 770,554 L 598,554 L 582,582 L 418,582 L 402,554 L 230,554 Z"
+            d="M 230,446 L 410,446 L 428,421 L 572,421 L 590,446 L 770,446 L 770,554 L 672,554 L 656,612 L 344,612 L 328,554 L 230,554 Z"
             fill="#FFFFFF"
           />
         </g>
 
         {/* 2D Vector ICACET Typography (Cross-fades from 3D Extruded Letters) */}
-        <g id="seal-icacet-text" style={{ transformOrigin: '500px 502px' }}>
+        <g id="seal-icacet-text" style={{ transformOrigin: '500px 502px', opacity: 0 }}>
           <text
             x="500"
-            y="524"
+            y="526"
             textAnchor="middle"
             fontSize="94"
             fontWeight="900"
@@ -255,7 +268,7 @@ const ConferenceSealSVG = React.forwardRef(function ConferenceSealSVG({ classNam
             letterSpacing="4"
             fill="#0A1E3D"
             stroke="#00E5FF"
-            strokeWidth="3.2"
+            strokeWidth="6"
             paintOrder="stroke fill"
           >
             ICACET
@@ -266,40 +279,42 @@ const ConferenceSealSVG = React.forwardRef(function ConferenceSealSVG({ classNam
         <g id="seal-gold-chevrons">
           <polyline
             id="chevron-left"
-            points="436,435 398,435 382,448"
+            points="428,434 390,434 374,448"
             fill="none"
             stroke="#F5A623"
-            strokeWidth="3"
+            strokeWidth="3.2"
             strokeLinecap="round"
+            style={{ opacity: 0 }}
           />
           <polyline
             id="chevron-right"
-            points="564,435 602,435 618,448"
+            points="572,434 610,434 626,448"
             fill="none"
             stroke="#F5A623"
-            strokeWidth="3"
+            strokeWidth="3.2"
             strokeLinecap="round"
+            style={{ opacity: 0 }}
           />
         </g>
 
-        <g id="seal-11th-badge" style={{ transformOrigin: '500px 424px' }}>
+        <g id="seal-11th-badge" style={{ transformOrigin: '500px 423px', opacity: 0 }}>
           <polygon
-            points="454,405 546,405 560,424 546,443 454,443 440,424"
+            points="446,401 554,401 570,423 554,445 446,445 430,423"
             fill="#0A1E3D"
             stroke="url(#icacetGoldGrad)"
-            strokeWidth="3.5"
+            strokeWidth="3.8"
           />
           <text
             x="496"
             y="433"
             textAnchor="middle"
             fill="#FFFFFF"
-            fontSize="24"
+            fontSize="28"
             fontWeight="800"
             fontFamily="Inter, Arial, sans-serif"
           >
             11
-            <tspan fontSize="13" dy="-7">
+            <tspan fontSize="15" dy="-8">
               TH
             </tspan>
           </text>
