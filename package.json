@@ -1,0 +1,17 @@
+{
+  "name": "icacet-2027-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ICACET 2027 — Academic Conference Website & Paper Submission Portal for Shanthigiri College",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n SERVER,CLIENT -c blue,gold \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "db:init": "npm --prefix server run db:init",
+    "db:seed": "npm --prefix server run db:seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
