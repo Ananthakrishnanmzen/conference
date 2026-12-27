@@ -2,6 +2,7 @@
   "name": "icacet-2027-portal",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "ICACET 2027 — Academic Conference Website & Paper Submission Portal for Shanthigiri College",
   "scripts": {
     "install:all": "npm install && npm --prefix server install && npm --prefix client install",
