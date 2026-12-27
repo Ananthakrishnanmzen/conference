@@ -110,16 +110,92 @@ export default function HeroSection() {
           </div>
 
           <div className="lg:col-span-4 flex flex-col items-center justify-center">
-            <div className="bg-white/5 border border-gold-500/30 rounded-2xl p-8 text-center backdrop-blur-sm max-w-sm w-full">
-              <ConferenceEmblem className="w-28 h-28 mx-auto mb-4" />
+            <div className="bg-white/5 border border-gold-500/30 rounded-2xl p-6 sm:p-8 text-center backdrop-blur-sm max-w-sm w-full">
+              <div className="relative flex items-center justify-center w-52 h-52 mx-auto mb-4">
+                {/* Rotating Earth Wireframe Sphere Backdrop */}
+                <div className="absolute w-44 h-44 rounded-full overflow-hidden border border-cyan-400/25 opacity-45">
+                  <svg
+                    viewBox="0 0 400 200"
+                    className="w-[200%] h-full animate-globe-rotate"
+                    fill="none"
+                  >
+                    {[0, 40, 80, 120, 160, 200, 240, 280, 320, 360].map((x) => (
+                      <ellipse
+                        key={x}
+                        cx={x}
+                        cy="100"
+                        rx="28"
+                        ry="98"
+                        stroke="#38BDF8"
+                        strokeWidth="1"
+                        strokeOpacity="0.45"
+                      />
+                    ))}
+                    {[35, 65, 100, 135, 165].map((y) => (
+                      <line
+                        key={y}
+                        x1="0"
+                        y1={y}
+                        x2="400"
+                        y2={y}
+                        stroke="#38BDF8"
+                        strokeWidth="0.9"
+                        strokeOpacity="0.35"
+                      />
+                    ))}
+                  </svg>
+                </div>
+
+                {/* Outer Gold Orbital Ring (Clockwise) */}
+                <svg
+                  viewBox="0 0 240 240"
+                  className="absolute inset-0 w-full h-full animate-orbit-slow"
+                  fill="none"
+                >
+                  <circle
+                    cx="120"
+                    cy="120"
+                    r="112"
+                    stroke="#C89B3C"
+                    strokeWidth="1.4"
+                    strokeDasharray="6 8"
+                    strokeOpacity="0.7"
+                  />
+                  <circle cx="120" cy="8" r="3.5" fill="#DFB65B" />
+                  <circle cx="120" cy="232" r="3" fill="#38BDF8" />
+                </svg>
+
+                {/* Inner Cyan Orbital Ring (Counter-Clockwise) */}
+                <svg
+                  viewBox="0 0 240 240"
+                  className="absolute inset-2 w-[calc(100%-1rem)] h-[calc(100%-1rem)] animate-orbit-reverse"
+                  fill="none"
+                >
+                  <circle
+                    cx="120"
+                    cy="120"
+                    r="102"
+                    stroke="#38BDF8"
+                    strokeWidth="1.3"
+                    strokeDasharray="18 12 4 12"
+                    strokeOpacity="0.75"
+                  />
+                  <circle cx="222" cy="120" r="3.5" fill="#38BDF8" />
+                  <circle cx="18" cy="120" r="3" fill="#DFB65B" />
+                </svg>
+
+                <img
+                  src="/icacet-logo.png"
+                  alt="ICACET 2027 Official Logo"
+                  className="relative z-10 w-36 h-36 object-contain drop-shadow-[0_0_18px_rgba(56,189,248,0.4)]"
+                />
+              </div>
+
               <div className="font-serif text-2xl font-bold text-white">
                 {conferenceConfig.acronym}
               </div>
               <p className="text-xs text-gold-400 font-semibold uppercase tracking-widest mt-1">
                 {conferenceConfig.venue.department}
-              </p>
-              <p className="text-xs text-slate-300 mt-3 leading-relaxed">
-                {conferenceConfig.venue.affiliation}
               </p>
             </div>
           </div>

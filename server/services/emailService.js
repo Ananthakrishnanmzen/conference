@@ -4,7 +4,7 @@ import pool from '../db/pool.js';
 const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:5173';
 const SMTP_FROM =
   process.env.SMTP_FROM ||
-  'ICACET 2027 Shanthigiri College <icacet2027@santhigiricollege.ac.in>';
+  'ICACET 2027 Santhigiri College of Computer Sciences <icacet2027@santhigiricollege.ac.in>';
 
 function createTransporter() {
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
@@ -37,7 +37,7 @@ function wrapEmailTemplate(title, bodyHtml) {
           ${bodyHtml}
         </div>
         <div style="background:#F8FAFC; padding:16px 24px; border-top:1px solid #E2E8F0; font-size:12px; color:#475569;">
-          <strong>Department of Computer Science, Shanthigiri College</strong><br/>
+          <strong>Department of Computer Science, Santhigiri College of Computer Sciences</strong><br/>
           Vazhithala P.O., Thodupuzha, Idukki Dt., Kerala — 685583<br/>
           Email: office@santhigiricollege.ac.in | Phone: 04862 273006
         </div>
@@ -101,7 +101,7 @@ export async function sendRegistrationEmail(user) {
   const text = [
     `Dear ${user.name},`,
     '',
-    'Your author account for ICACET 2027 (Shanthigiri College, Vazhithala) is confirmed.',
+    'Your author account for ICACET 2027 (Santhigiri College of Computer Sciences, Vazhithala) is confirmed.',
     `Author ID: ICACET-${String(user.id).padStart(4, '0')}`,
     `Registered Email: ${user.email}`,
     `Category: ${user.category}`,
@@ -114,7 +114,7 @@ export async function sendRegistrationEmail(user) {
     'Registration Confirmed',
     `
       <p>Dear <strong>${user.name}</strong>,</p>
-      <p>Thank you for registering for <strong>ICACET 2027</strong> hosted by Shanthigiri College of Computer Sciences, Vazhithala.</p>
+      <p>Thank you for registering for <strong>ICACET 2027</strong> hosted by Santhigiri College of Computer Sciences, Vazhithala.</p>
       <table style="width:100%; border-collapse:collapse; margin:16px 0; font-size:13px;">
         <tr><td style="padding:8px; border:1px solid #E2E8F0; background:#F8FAFC;"><strong>Author ID</strong></td><td style="padding:8px; border:1px solid #E2E8F0;">ICACET-${String(user.id).padStart(4, '0')}</td></tr>
         <tr><td style="padding:8px; border:1px solid #E2E8F0; background:#F8FAFC;"><strong>Login Email</strong></td><td style="padding:8px; border:1px solid #E2E8F0;">${user.email}</td></tr>

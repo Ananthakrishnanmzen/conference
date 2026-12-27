@@ -13,8 +13,9 @@ export default function TracksSection() {
             Conference Tracks &amp; Research Domains
           </h2>
           <p className="text-slate-600 mt-3 text-sm sm:text-base">
-            Original, unpublished research papers are invited across four primary tracks
-            covering foundational theory and applied computing innovations.
+            The conference invites full length original research contributions not
+            submitted to any other journal / conferences. We invite technical papers on the
+            following domains, but not limited to:
           </p>
         </div>
 

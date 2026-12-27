@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import HomePage from './pages/HomePage';
+import IntroPreviewPage from './pages/IntroPreviewPage';
 import AuthorDashboard from './pages/AuthorDashboard';
 import AdminDashboard from './pages/AdminDashboard';
 import ResetPasswordPage from './pages/ResetPasswordPage';
@@ -33,6 +34,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
+      <Route path="/intro-preview" element={<IntroPreviewPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route
         path="/dashboard"

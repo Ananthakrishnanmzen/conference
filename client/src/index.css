@@ -11,3 +11,70 @@
     scroll-margin-top: 76px;
   }
 }
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes globeRotate {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes introProgress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes logoReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.78);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbitSpin 14s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitSpinReverse 10s linear infinite;
+}
+
+.animate-globe-rotate {
+  animation: globeRotate 6s linear infinite;
+}
+
+.animate-intro-progress {
+  animation: introProgress 3.2s ease-out forwards;
+}
+
+.animate-logo-reveal {
+  animation: logoReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

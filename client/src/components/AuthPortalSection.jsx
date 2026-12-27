@@ -129,7 +129,7 @@ export default function AuthPortalSection() {
                 }`}
               >
                 <LogIn className="w-4 h-4" />
-                Author / Admin Login
+                Login
               </button>
             </div>
 

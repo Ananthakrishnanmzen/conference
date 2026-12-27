@@ -9,7 +9,11 @@ export default function Footer() {
         <div className="grid md:grid-cols-3 gap-8">
           <div className="space-y-3">
             <div className="flex items-center gap-3">
-              <ConferenceEmblem className="w-10 h-10" />
+              <img
+                src="/icacet-logo.png"
+                alt="ICACET 2027 Logo"
+                className="w-11 h-11 object-contain"
+              />
               <div>
                 <div className="font-serif font-bold text-lg text-white">
                   {conferenceConfig.acronym}
@@ -18,6 +22,13 @@ export default function Footer() {
                   {conferenceConfig.venue.department}
                 </div>
               </div>
+            </div>
+            <div className="bg-white rounded-lg px-3 py-2 inline-block">
+              <img
+                src="/college-logo.png"
+                alt="Santhigiri College of Computer Sciences"
+                className="h-9 w-auto object-contain"
+              />
             </div>
             <p className="text-xs text-slate-400 leading-relaxed">
               {conferenceConfig.fullTitle}. Hosted by {conferenceConfig.venue.college},{' '}
@@ -82,7 +93,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 pt-6 border-t border-navy-800 text-center text-xs text-slate-500">
-          © 2027 {conferenceConfig.acronym} — Shanthigiri College of Computer Sciences,
+          © 2027 {conferenceConfig.acronym} — Santhigiri College of Computer Sciences,
           Vazhithala. All rights reserved.
         </div>
       </div>

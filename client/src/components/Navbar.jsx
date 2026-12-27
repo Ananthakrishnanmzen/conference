@@ -38,15 +38,13 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 bg-navy-900/95 backdrop-blur border-b border-gold-500/30 text-white shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link to="/" className="flex items-center gap-3 group">
-            <ConferenceEmblem className="w-10 h-10 transition-transform group-hover:scale-105" />
-            <div>
-              <div className="font-serif font-bold text-lg leading-tight tracking-wide text-white">
-                {conferenceConfig.acronym}
-              </div>
-              <div className="text-[11px] text-gold-400 font-medium tracking-wider uppercase">
-                Shanthigiri College
-              </div>
+          <Link to="/" className="flex items-center group">
+            <div className="bg-white rounded-lg px-2.5 py-1 shadow-sm transition-transform group-hover:scale-[1.02]">
+              <img
+                src="/college-logo.png"
+                alt="Santhigiri College of Computer Sciences"
+                className="h-9 w-auto object-contain"
+              />
             </div>
           </Link>
 

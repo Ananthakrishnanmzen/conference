@@ -35,7 +35,7 @@ async function seedDatabase() {
           adminEmail,
           adminHash,
           adminPhone,
-          'Shanthigiri College of Computer Sciences, Vazhithala',
+          'Santhigiri College of Computer Sciences, Vazhithala',
         ]
       );
       await conn.query(

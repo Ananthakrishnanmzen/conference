@@ -1,5 +1,6 @@
-import { FileText, CheckSquare, Award, Copy, AlertCircle } from 'lucide-react';
+import { FileText, CheckSquare, Award, Copy, AlertCircle, CheckCircle2 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { conferenceConfig } from '../config/conferenceConfig';
 
 const STAGES = [
   {
@@ -85,16 +86,31 @@ export default function GuidelinesSection() {
           })}
         </div>
 
+        <div className="bg-slate-50 rounded-xl border border-slate-200 p-6 mb-8">
+          <h3 className="font-serif text-lg font-bold text-navy-900 mb-4">
+            Official Submission &amp; Publication Guidelines
+          </h3>
+          <ul className="grid md:grid-cols-2 gap-3.5">
+            {conferenceConfig.submissionGuidelines.map((rule) => (
+              <li key={rule} className="flex items-start gap-2.5 text-sm text-slate-700">
+                <CheckCircle2 className="w-4 h-4 text-gold-600 shrink-0 mt-0.5" />
+                <span>{rule}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <div className="rounded-xl bg-navy-900 text-white p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 border-l-4 border-gold-500">
           <AlertCircle className="w-6 h-6 text-gold-400 shrink-0" />
           <div className="text-sm text-slate-200 space-y-1">
             <div className="font-semibold text-white">
-              Manuscript File Rules &amp; Plagiarism Policy
+              IEEE Paper Format &amp; Plagiarism Screening
             </div>
             <p>
-              Accepted formats: <strong>.pdf, .doc, .docx</strong> (maximum{' '}
-              <strong>10 MB</strong> per upload). All full papers undergo similarity
-              screening; similarity index should remain below 15%.
+              Manuscripts must be prepared in <strong>PDF format</strong> following the
+              prescribed IEEE paper format (up to 10 MB; .doc/.docx also supported in
+              portal). Selected high-quality papers will be published in{' '}
+              <strong>Scopus indexed journals</strong> (publication charges extra if any).
             </p>
           </div>
         </div>
