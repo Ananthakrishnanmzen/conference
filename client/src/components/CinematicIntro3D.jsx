@@ -156,16 +156,20 @@ export default function CinematicIntro3D({
     }
 
     // Unlock and start sound synchronized to the exact current animation second on first touch/click
-    const handleFirstInteraction = () => {
+    const handleFirstInteraction = async () => {
       if (audioUnlockedRef.current || isCompletedRef.current) return;
-      audioUnlockedRef.current = true;
-      const currentSec = timelineRef.current ? timelineRef.current.time() : 0;
-      soundEngine.setEnabled(true);
-      soundEngine.playIntroSequence(currentSec);
+      const started = await soundEngine.unlockAndPlayFrom(() =>
+        timelineRef.current ? timelineRef.current.time() : 0
+      );
+      if (started) {
+        audioUnlockedRef.current = true;
+      }
     };
 
     window.addEventListener('pointerdown', handleFirstInteraction, { passive: true });
-    window.addEventListener('touchstart', handleFirstInteraction, { passive: true });
+    window.addEventListener('touchend', handleFirstInteraction, { passive: true });
+    window.addEventListener('click', handleFirstInteraction, { passive: true });
+    window.addEventListener('keydown', handleFirstInteraction, { passive: true });
 
     const targetTilt = { x: 0, y: 0 };
     const handleMouseMove = (e) => {
@@ -212,7 +216,9 @@ export default function CinematicIntro3D({
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('pointerdown', handleFirstInteraction);
-      window.removeEventListener('touchstart', handleFirstInteraction);
+      window.removeEventListener('touchend', handleFirstInteraction);
+      window.removeEventListener('click', handleFirstInteraction);
+      window.removeEventListener('keydown', handleFirstInteraction);
       window.removeEventListener('mousemove', handleMouseMove);
       tl.kill();
       soundEngine.stopAll();
