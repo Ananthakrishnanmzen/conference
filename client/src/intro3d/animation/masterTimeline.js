@@ -48,10 +48,10 @@ export function buildMasterTimeline({
   digitalGlobe.uniforms.uRevealSweep.value = 1.1;
   bloomPass.strength = 0.3;
 
-  camera.position.set(-2.2, 1.35, 2.1);
-  camera.fov = 42;
+  camera.position.set(-1.4, 1.18, 1.35);
+  camera.fov = 46;
   camera.updateProjectionMatrix();
-  camera.lookAt(0, 0.25, 0);
+  camera.lookAt(0.2, 0.72, -0.35);
 
   if (svgEl) {
     gsap.set(svgEl, { autoAlpha: 0 });
@@ -85,13 +85,13 @@ export function buildMasterTimeline({
   );
 
   // ==================== PHASE 1: Orbital Horizon Flyover (0.4s - 2.4s) ====================
-  const camLook = { x: 0, y: 0.25, z: 0 };
+  const camLook = { x: 0.2, y: 0.72, z: -0.35 };
   tl.to(
     camera.position,
     {
-      x: 1.4,
-      y: 0.45,
-      z: 3.2,
+      x: 1.35,
+      y: 0.5,
+      z: 2.85,
       duration: 2.0,
       ease: 'power2.inOut',
       onUpdate: () => camera.lookAt(camLook.x, camLook.y, camLook.z),

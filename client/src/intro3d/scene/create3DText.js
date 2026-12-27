@@ -8,17 +8,17 @@ function createSunburstFlareTexture() {
 
   const grad = ctx.createRadialGradient(128, 128, 2, 128, 128, 128);
   grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-  grad.addColorStop(0.15, 'rgba(224, 247, 255, 0.92)');
-  grad.addColorStop(0.35, 'rgba(0, 229, 255, 0.45)');
-  grad.addColorStop(0.7, 'rgba(6, 182, 212, 0.1)');
+  grad.addColorStop(0.14, 'rgba(254, 243, 199, 0.95)');
+  grad.addColorStop(0.32, 'rgba(245, 166, 35, 0.45)');
+  grad.addColorStop(0.55, 'rgba(56, 189, 248, 0.22)');
   grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 256, 256);
 
   const streak = ctx.createLinearGradient(0, 128, 256, 128);
-  streak.addColorStop(0, 'rgba(0,229,255,0)');
-  streak.addColorStop(0.5, 'rgba(255,255,255,0.7)');
-  streak.addColorStop(1, 'rgba(0,229,255,0)');
+  streak.addColorStop(0, 'rgba(56,189,248,0)');
+  streak.addColorStop(0.5, 'rgba(255,250,235,0.85)');
+  streak.addColorStop(1, 'rgba(56,189,248,0)');
   ctx.fillStyle = streak;
   ctx.fillRect(0, 124, 256, 8);
 
@@ -119,19 +119,19 @@ export function create3DText() {
   const group = new THREE.Group();
 
   const faceMat = new THREE.MeshStandardMaterial({
-    color: '#0A1E3D',
-    metalness: 0.75,
-    roughness: 0.25,
+    color: '#CBD5E1',
+    metalness: 0.9,
+    roughness: 0.14,
     transparent: true,
     opacity: 1,
   });
 
   const bevelMat = new THREE.MeshStandardMaterial({
-    color: '#00E5FF',
+    color: '#F5A623',
     emissive: new THREE.Color('#00E5FF'),
-    emissiveIntensity: 0.5,
-    metalness: 0.85,
-    roughness: 0.2,
+    emissiveIntensity: 0.42,
+    metalness: 0.92,
+    roughness: 0.15,
     transparent: true,
     opacity: 1,
   });
@@ -187,21 +187,22 @@ export function create3DText() {
     flareMat,
     setOrbitalProgress(t) {
       const clamped = Math.max(0, Math.min(1, t));
-      const orbitRadius = 1.6 - clamped * 0.48;
+      // Dramatic Universal-style close-up skim past the camera at mid-swoop (t ~ 0.45)
+      const closeUpLift = Math.sin(clamped * Math.PI) * 0.85;
+      const orbitRadius = 1.55 - clamped * 0.43 + closeUpLift * 0.35;
 
       letters.forEach(({ mesh, index, targetX }) => {
         mesh.visible = clamped > 0.01;
-        const startAngle = 1.18 + index * 0.09;
+        const startAngle = 1.32 + index * 0.11;
         const angle = THREE.MathUtils.lerp(startAngle, 0, clamped);
 
         const ox = Math.sin(angle) * orbitRadius;
         const oz = Math.cos(angle) * orbitRadius;
 
         mesh.position.x = THREE.MathUtils.lerp(ox, targetX, Math.pow(clamped, 1.8));
-        mesh.position.z = THREE.MathUtils.lerp(oz, 1.12, Math.pow(clamped, 1.5));
-        mesh.position.y = THREE.MathUtils.lerp(0.14 * Math.sin(angle), -0.02, clamped);
-        // Keep navy front faces angled toward the camera during the right-side swoop
-        mesh.rotation.y = THREE.MathUtils.lerp(angle * 0.35, 0, Math.pow(clamped, 1.5));
+        mesh.position.z = THREE.MathUtils.lerp(oz, 1.12, Math.pow(clamped, 1.5)) + closeUpLift * 0.6;
+        mesh.position.y = THREE.MathUtils.lerp(0.22 * Math.sin(angle), -0.02, clamped);
+        mesh.rotation.y = THREE.MathUtils.lerp(angle * 0.32, 0, Math.pow(clamped, 1.5));
       });
     },
     setOpacity(val) {

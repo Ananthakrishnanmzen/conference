@@ -106,9 +106,11 @@ function generateProceduralGlobeTextures() {
         bctx.arc(px, py, 3.2, 0, Math.PI * 2);
         bctx.fill();
 
-        ectx.fillStyle = '#22D3EE';
+        // Mix glowing cyan circuit dots with warm golden city-light clusters (Universal-style)
+        const isCity = Math.random() < 0.22 && Math.abs(lat) < 62;
+        ectx.fillStyle = isCity ? '#FCD34D' : '#22D3EE';
         ectx.beginPath();
-        ectx.arc(px, py, 2.3, 0, Math.PI * 2);
+        ectx.arc(px, py, isCity ? 2.8 : 2.2, 0, Math.PI * 2);
         ectx.fill();
 
         if (Math.random() < 0.045 && Math.abs(lat) < 68) {
